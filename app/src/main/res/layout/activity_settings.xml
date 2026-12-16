@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF121212">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="64dp"
+        android:paddingTop="32dp"
+        android:paddingEnd="64dp"
+        android:paddingBottom="32dp">
+
+        <TextView style="@style/Title" android:text="CCTV Live — Camera Settings" />
+
+        <TextView style="@style/Label" android:text="Camera / NVR IP address (e.g. 192.168.1.64)" />
+        <EditText android:id="@+id/ip" style="@style/Field" android:inputType="text" />
+
+        <TextView style="@style/Label" android:text="RTSP port (default 554)" />
+        <EditText android:id="@+id/port" style="@style/Field" android:inputType="number" />
+
+        <TextView style="@style/Label" android:text="Username (usually admin)" />
+        <EditText android:id="@+id/user" style="@style/Field" android:inputType="text" />
+
+        <TextView style="@style/Label" android:text="Password" />
+        <EditText android:id="@+id/pass" style="@style/Field" android:inputType="textPassword" />
+
+        <TextView style="@style/Label" android:text="Channels — comma se alag (single camera: 1, NVR: 1,2,3,4)" />
+        <EditText android:id="@+id/channels" style="@style/Field" android:inputType="text" />
+
+        <TextView style="@style/Label" android:text="Stream quality" />
+        <RadioGroup
+            android:id="@+id/stream"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton android:id="@+id/main_stream" style="@style/Check" android:text="Main (HD)" />
+            <RadioButton android:id="@+id/sub_stream" style="@style/Check" android:text="Sub (low, fast)" />
+        </RadioGroup>
+
+        <CheckBox android:id="@+id/tcp" style="@style/Check" android:text="RTSP over TCP (recommended — stable picture)" />
+        <CheckBox android:id="@+id/autostart" style="@style/Check" android:text="TV on hote hi app khud start ho (auto-start)" />
+
+        <TextView style="@style/Label" android:text="Advanced: custom RTSP URL(s), har line par ek. Bhara ho to upar wali settings ignore hongi." />
+        <EditText
+            android:id="@+id/custom"
+            style="@style/Field"
+            android:gravity="top"
+            android:inputType="textMultiLine|textUri"
+            android:minLines="2"
+            android:singleLine="false" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal">
+            <Button android:id="@+id/save" style="@style/Btn" android:text="Save &amp; Play" />
+            <Button android:id="@+id/overlay" style="@style/Btn" android:text="Auto-start permission" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Label"
+            android:layout_marginTop="24dp"
+            android:text="Remote: OK lamba dabayein = Settings · Upar/Neeche ya Left/Right = agla camera · OK = info" />
+    </LinearLayout>
+</ScrollView>
